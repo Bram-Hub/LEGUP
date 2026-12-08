@@ -32,7 +32,7 @@ public class TouchingCornersDirectRuleTest {
      * The 7-tile needs to fill the space with a black square and the 6-tile fills its own with white.
      */
     @Test
-    public void TouchingCornersDirectRuleTest_4x4Differ7Up1 () throws InvalidFileFormatException {
+    public void TouchingCornersDirectRuleTest_4x4Differ7Up1Test () throws InvalidFileFormatException {
         TestUtilities.importTestBoard(
                 "puzzles/fillapix/rules/TouchingCornersDirectRule/4x4Differ7Up1", fillapix );
         TreeNode rootNode = fillapix.getTree().getRootNode();
@@ -64,7 +64,7 @@ public class TouchingCornersDirectRuleTest {
      * The 7-tile needs to fill the space with a white square and the 6-tile fills its own with black.
      */
     @Test
-    public void TouchingCornersDirectRuleTest_4x4Differ6Up1 () throws InvalidFileFormatException {
+    public void TouchingCornersDirectRuleTest_4x4Differ6Up1Test () throws InvalidFileFormatException {
         TestUtilities.importTestBoard(
                 "puzzles/fillapix/rules/TouchingCornersDirectRule/4x4Differ6Up1", fillapix );
         TreeNode rootNode = fillapix.getTree().getRootNode();
@@ -96,7 +96,7 @@ public class TouchingCornersDirectRuleTest {
      * The 7-tile needs to fill the space with 2 black squares and the 6-tile fills its own with white.
      */
     @Test
-    public void TouchingCornersDirectRuleTest_4x4Differ7Up2 () throws InvalidFileFormatException {
+    public void TouchingCornersDirectRuleTest_4x4Differ7Up2Test () throws InvalidFileFormatException {
         TestUtilities.importTestBoard(
                 "puzzles/fillapix/rules/TouchingCornersDirectRule/4x4Differ7Up2", fillapix );
         TreeNode rootNode = fillapix.getTree().getRootNode();
@@ -133,7 +133,7 @@ public class TouchingCornersDirectRuleTest {
      * No Tile needs to be colored black, this shows when the 6 and 7 corners both have 4 black tiles
      */
     @Test
-    public void TouchingCornersDirectRuleTest_4x4FalseMatchBlack () throws InvalidFileFormatException {
+    public void TouchingCornersDirectRuleTest_4x4FalseMatchBlackTest () throws InvalidFileFormatException {
         TestUtilities.importTestBoard(
                 "puzzles/fillapix/rules/TouchingCornersDirectRule/4x4FalseMatchBlack", fillapix );
         TreeNode rootNode = fillapix.getTree().getRootNode();
@@ -165,7 +165,7 @@ public class TouchingCornersDirectRuleTest {
      * No Tile needs to be colored black, this shows when the 6 and 7 corners have 3 and 5 black tiles respectively.
      */
     @Test
-    public void TouchingCornersDirectRuleTest_4x4FalseOverBlack () throws InvalidFileFormatException {
+    public void TouchingCornersDirectRuleTest_4x4FalseOverBlackTest () throws InvalidFileFormatException {
         TestUtilities.importTestBoard(
                 "puzzles/fillapix/rules/TouchingCornersDirectRule/4x4FalseOverBlack", fillapix );
         TreeNode rootNode = fillapix.getTree().getRootNode();
