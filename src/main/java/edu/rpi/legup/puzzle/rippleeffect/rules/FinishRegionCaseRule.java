@@ -69,8 +69,9 @@ public class FinishRegionCaseRule extends CaseRule {
     @Override
     public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         ArrayList<Board> cases = new ArrayList<>();
-        if (puzzleElement == null)
+        if (puzzleElement == null) {
             return cases;
+        }
 
         RippleEffectBoard reBoard = (RippleEffectBoard) board;
         RippleEffectCell cell = (RippleEffectCell) puzzleElement;
