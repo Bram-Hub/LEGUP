@@ -89,7 +89,7 @@ public class HomePanel extends LegupPanel {
         preferences.addActionListener(
                 a -> {
                     PreferencesDialog preferencesDialog = new PreferencesDialog(this.frame);
-                    preferencesDialog.fullScreenBox(false);
+                    preferencesDialog.fullScreenBoxEnabled(false);
                     if (LOGGER.isDebugEnabled()) {
                         LOGGER.debug("Preferences clicked");
                     }
