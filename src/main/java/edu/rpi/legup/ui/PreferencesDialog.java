@@ -517,7 +517,7 @@ public class PreferencesDialog extends JDialog {
      *
      * @param active the boolean that determines the box's state
      */
-    public void fullScreenBox(boolean active) { fullScreen.setEnabled(active); }
+    public void fullScreenBoxEnabled(boolean active) { fullScreen.setEnabled(active); }
 
     /**
      * Applies the current user preferences and updates the associated components. This method
