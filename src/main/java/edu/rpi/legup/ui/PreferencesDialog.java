@@ -557,7 +557,7 @@ public class PreferencesDialog extends JDialog {
             rulesFrame.getContradictionPanel().updateRules();
         }
         if(fullScreen.isEnabled()) {
-            LegupPreferences.setScreenSize();
+            GameBoardFacade.getInstance().getLegupUI().updateFullScreen();
         }
         updateColorTheme(prefs);
     }

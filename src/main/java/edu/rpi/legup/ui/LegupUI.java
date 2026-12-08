@@ -262,7 +262,7 @@ public class LegupUI extends JFrame implements WindowListener {
         setLocationRelativeTo(null);
         revalidate();
         repaint();
-        if(option != 0 ) { LegupPreferences.setScreenSize(); }
+        if(option != 0 ) { updateFullScreen(); }
     }
 
     /**
@@ -337,6 +337,21 @@ public class LegupUI extends JFrame implements WindowListener {
     public void windowActivated(WindowEvent e) {}
 
     public void windowDeactivated(WindowEvent e) {}
+
+
+
+    /**
+     * Sets the screen to FullScreen or Windowed. Enters FullScreen if Windowed
+     * or Windowed if Fullscreen
+     */
+    public void updateFullScreen() {
+        boolean full = LegupPreferences.fullScreen();
+
+        if( full ) {
+            setExtendedState(getExtendedState() | JFrame.MAXIMIZED_BOTH);
+        } else {
+            setExtendedState(JFrame.NORMAL); }
+    }
 
     /**
      * Gets the BoardView instance from the proof editor

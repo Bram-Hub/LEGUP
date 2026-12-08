@@ -263,22 +263,6 @@ public class LegupPreferences {
     public static boolean fullScreen() {return LegupPreference.FULL_SCREEN.asBoolean();}
 
     /**
-     * Sets the screen to FullScreen or Windowed. Enters FullScreen if Windowed
-     * or Windowed if Fullscreen
-     */
-    public static void setScreenSize() {
-        LegupUI ui = GameBoardFacade.getInstance().getLegupUI();
-        if(ui == null) { return; }
-
-        boolean full = LegupPreferences.fullScreen();
-
-        if( full ) {
-            ui.setExtendedState(ui.getExtendedState() | JFrame.MAXIMIZED_BOTH);
-        } else {
-            ui.setExtendedState(JFrame.NORMAL); }
-    }
-
-    /**
      * Gets the state of AUTO_UPDATE
      *
      * @return the AUTO_UPDATE state as a boolean
