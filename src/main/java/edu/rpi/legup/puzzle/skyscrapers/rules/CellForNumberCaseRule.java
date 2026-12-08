@@ -101,7 +101,7 @@ public class CellForNumberCaseRule extends CaseRule {
     }
 
     @Override
-    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement) {
+    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         return getCasesFor(board, puzzleElement, selectedNumber);
     }
 

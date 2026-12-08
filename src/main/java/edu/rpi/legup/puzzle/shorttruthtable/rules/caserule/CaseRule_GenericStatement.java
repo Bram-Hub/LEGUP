@@ -77,13 +77,14 @@ public abstract class CaseRule_GenericStatement extends CaseRule_Generic {
     /**
      * Gets the possible cases at a specific location based on this case rule
      *
-     * @param board the current board state
+     * @param board         the current board state
      * @param puzzleElement equivalent puzzleElement
+     * @param extraArgs
      * @return a list of elements the specified could be
      */
     @SuppressWarnings("unchecked")
     @Override
-    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement) {
+    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
 
         if (puzzleElement == null) {
             return new ArrayList<Board>();

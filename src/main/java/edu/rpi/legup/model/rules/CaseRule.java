@@ -15,7 +15,7 @@ import java.util.*;
  */
 public abstract class CaseRule extends Rule {
 
-    private final String INVALID_USE_MESSAGE;
+    protected final String INVALID_USE_MESSAGE;
     public int MAX_CASES;
     public int MIN_CASES;
 
@@ -50,10 +50,18 @@ public abstract class CaseRule extends Rule {
      *
      * @param board the current board state
      * @param puzzleElement the puzzleElement to justify the case rule
+     * @param extraArgs other arguments for the case rule, often user-specified
      * @return a list of possible Boards, containing the modified cells which follow if the case
-     *     rule is applied at puzzleElement.
+     * rule is applied at puzzleElement.
      */
-    public abstract ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement);
+    public abstract ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs);
+
+    /**
+     * Get a new set of the extra arguments for this rule, often by prompting the user
+     *
+     * @return arguments generated, or null if none are required
+     */
+    public Object[] getExtraArgs(Board board, PuzzleElement puzzleElement) {return null;}
 
     /**
      * Checks whether the {@link TreeTransition} logically follows from the parent node using this

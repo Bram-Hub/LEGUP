@@ -10,9 +10,6 @@ import edu.rpi.legup.puzzle.rippleeffect.RippleEffectCellType;
 import edu.rpi.legup.puzzle.rippleeffect.RippleEffectRegion;
 
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 public class CellValueCaseRule extends CaseRule {
 
@@ -39,7 +36,7 @@ public class CellValueCaseRule extends CaseRule {
     }
 
     @Override
-    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement) {
+    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         ArrayList<Board> cases = new ArrayList<>();
         if (puzzleElement == null)
             return cases;

@@ -1,7 +1,6 @@
 package edu.rpi.legup.puzzle.rippleeffect;
 
 import edu.rpi.legup.model.gameboard.GridBoard;
-import edu.rpi.legup.model.gameboard.GridRegion;
 import edu.rpi.legup.model.gameboard.PuzzleElement;
 import org.jetbrains.annotations.NotNull;
 

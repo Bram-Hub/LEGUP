@@ -48,12 +48,13 @@ public class MercuryOrBlockedCaseRule extends CaseRule {
     /**
      * Gets the possible cases at a specific location based on this case rule
      *
-     * @param board the current board state
+     * @param board         the current board state
      * @param puzzleElement equivalent puzzleElement
+     * @param extraArgs
      * @return a list of elements the specified could be
      */
     @Override
-    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement) {
+    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         ArrayList<Board> cases = new ArrayList<>();
         Board case1 = board.copy();
         ThermometerCell data1 = (ThermometerCell) case1.getPuzzleElement(puzzleElement);
