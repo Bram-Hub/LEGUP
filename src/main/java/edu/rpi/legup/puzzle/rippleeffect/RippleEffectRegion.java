@@ -30,12 +30,14 @@ public class RippleEffectRegion extends GridRegion<RippleEffectCell> {
     public Set<Integer> getMissingValues()
     {
         Set<Integer> missingVals = new HashSet<>();
-        for (int i = 1; i <= this.getSize(); ++i)
+        for (int i = 1; i <= this.getSize(); ++i) {
             missingVals.add(i);
+        }
         for (RippleEffectCell c : this.getCells())
         {
-            if (c.getType() != RippleEffectCellType.UNKNOWN)
+            if (c.getType() != RippleEffectCellType.UNKNOWN) {
                 missingVals.remove(c.getData());
+            }
         }
         return missingVals;
     }

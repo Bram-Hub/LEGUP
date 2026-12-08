@@ -24,8 +24,9 @@ public class DuplicateValueContradictionRule extends ContradictionRule {
     public String checkContradictionAt(Board board, PuzzleElement puzzleElement) {
         RippleEffectBoard reBoard = (RippleEffectBoard) board;
         RippleEffectCell cell = (RippleEffectCell) board.getPuzzleElement(puzzleElement);
-        if (cell.getType() != RippleEffectCellType.NUMBER)
+        if (cell.getType() != RippleEffectCellType.NUMBER) {
             return super.getInvalidUseOfRuleMessage() + ": Cell must be a numbered cell";
+        }
 
         RippleEffectRegion region = reBoard.getRegion(cell);
         for (RippleEffectCell c : region.getCells())

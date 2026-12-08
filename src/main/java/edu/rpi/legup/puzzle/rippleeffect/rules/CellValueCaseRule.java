@@ -29,8 +29,9 @@ public class CellValueCaseRule extends CaseRule {
         reBoard.setModifiable(false);
         for (PuzzleElement element : reBoard.getPuzzleElements())
         {
-            if (((RippleEffectCell) element).getType() == RippleEffectCellType.UNKNOWN)
+            if (((RippleEffectCell) element).getType() == RippleEffectCellType.UNKNOWN) {
                 reBoard.addCasePickableElement(element);
+            }
         }
         return reBoard;
     }
@@ -38,8 +39,9 @@ public class CellValueCaseRule extends CaseRule {
     @Override
     public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         ArrayList<Board> cases = new ArrayList<>();
-        if (puzzleElement == null)
+        if (puzzleElement == null) {
             return cases;
+        }
 
         RippleEffectBoard reBoard = (RippleEffectBoard) board;
         RippleEffectCell cell = (RippleEffectCell) puzzleElement;

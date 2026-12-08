@@ -24,8 +24,9 @@ public class InsufficientGapContradictionRule extends ContradictionRule {
     public String checkContradictionAt(Board board, PuzzleElement puzzleElement) {
         RippleEffectBoard rbBoard = (RippleEffectBoard) board;
         RippleEffectCell cell = (RippleEffectCell) rbBoard.getPuzzleElement(puzzleElement);
-        if (cell.getType() != RippleEffectCellType.NUMBER)
+        if (cell.getType() != RippleEffectCellType.NUMBER) {
             return super.getInvalidUseOfRuleMessage() + ": Cell must be a numbered cell";
+        }
 
         int val = cell.getData();
         int x = cell.getLocation().x, y = cell.getLocation().y;
@@ -33,11 +34,13 @@ public class InsufficientGapContradictionRule extends ContradictionRule {
         {
             if (i == 0) {continue;}
             RippleEffectCell other = rbBoard.getCell(x + i, y);
-            if (other != null && other.getData() == val)
+            if (other != null && other.getData() == val) {
                 return null;
+            }
             other = rbBoard.getCell(x, y+i);
-            if (other != null && other.getData() == val)
+            if (other != null && other.getData() == val) {
                 return null;
+            }
         }
 
         return super.getNoContradictionMessage() + ": This cell has sufficient gap from other known, equal cells";

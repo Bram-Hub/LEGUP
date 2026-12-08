@@ -62,8 +62,9 @@ public abstract class GridRegion<T extends GridCell<?>> extends PuzzleElement<In
     {
         for (T cell : regionCells)
         {
-            if (cell.getLocation().equals(location))
+            if (cell.getLocation().equals(location)) {
                 return cell;
+            }
         }
         return null;
     }

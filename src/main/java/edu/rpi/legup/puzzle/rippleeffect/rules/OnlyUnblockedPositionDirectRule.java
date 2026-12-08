@@ -29,8 +29,9 @@ public class OnlyUnblockedPositionDirectRule extends DirectRule {
     protected String checkRuleRawAt(TreeTransition transition, PuzzleElement puzzleElement) {
         RippleEffectBoard board = (RippleEffectBoard) transition.getBoard();
         RippleEffectCell newCell = (RippleEffectCell) board.getPuzzleElement(puzzleElement);
-        if (newCell.getType() != RippleEffectCellType.NUMBER)
+        if (newCell.getType() != RippleEffectCellType.NUMBER) {
             return super.getInvalidUseOfRuleMessage() + ": Cell must be a number";
+        }
 
         RippleEffectBoard origBoard = ((RippleEffectBoard) transition.getParents().getFirst().getBoard()).copy();
         RippleEffectCell origCell = (RippleEffectCell) origBoard.getPuzzleElement(puzzleElement);

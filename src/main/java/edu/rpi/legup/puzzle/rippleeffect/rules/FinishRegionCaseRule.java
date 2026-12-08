@@ -32,8 +32,9 @@ public class FinishRegionCaseRule extends CaseRule {
         reBoard.setModifiable(false);
         for (PuzzleElement element : reBoard.getPuzzleElements())
         {
-            if (((RippleEffectCell) element).getType() == RippleEffectCellType.UNKNOWN)
+            if (((RippleEffectCell) element).getType() == RippleEffectCellType.UNKNOWN) {
                 reBoard.addCasePickableElement(element);
+            }
         }
         return reBoard;
     }
@@ -55,7 +56,9 @@ public class FinishRegionCaseRule extends CaseRule {
 
         for (int element : elements)
         {
-            if (current.contains(element)) continue;
+            if (current.contains(element)) {
+                continue;
+            }
 
             current.add(element);
             getPermutations(elements, current, result);
@@ -76,14 +79,17 @@ public class FinishRegionCaseRule extends CaseRule {
         // Get the unknown cells in the region and the values they could contain
         Set<Integer> missingNumsSet = new HashSet<>();
         List<RippleEffectCell> unknownCells = new ArrayList<>();
-        for (int i = 1; i <= region.getSize(); ++i)
+        for (int i = 1; i <= region.getSize(); ++i) {
             missingNumsSet.add(i);
+        }
         for (RippleEffectCell c : region.getCells())
         {
-            if (c.getType() == RippleEffectCellType.UNKNOWN)
+            if (c.getType() == RippleEffectCellType.UNKNOWN) {
                 unknownCells.add(c);
-            else
+            }
+            else {
                 missingNumsSet.remove(c.getData());
+            }
         }
 
         // Check for too many cases
@@ -91,8 +97,9 @@ public class FinishRegionCaseRule extends CaseRule {
         for (int i = missingNumsSet.size(); i > 0; --i)
         {
             size += i;
-            if (size > this.MAX_CASES)
+            if (size > this.MAX_CASES) {
                 return cases;
+            }
         }
 
         // Create a new board for each permutation of values
