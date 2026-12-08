@@ -47,12 +47,13 @@ public class ShipLocationCaseRule extends CaseRule {
      * Gets the possible cases for this {@link Board} at a specific {@link PuzzleElement} based on
      * this case rule.
      *
-     * @param board the current board state
+     * @param board         the current board state
      * @param puzzleElement equivalent puzzleElement
+     * @param extraArgs
      * @return a list of elements the specified could be
      */
     @Override
-    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement) {
+    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         return null;
     }
 }

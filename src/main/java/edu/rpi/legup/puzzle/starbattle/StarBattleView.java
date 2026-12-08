@@ -3,23 +3,21 @@ package edu.rpi.legup.puzzle.starbattle;
 import edu.rpi.legup.controller.BoardController;
 import edu.rpi.legup.model.gameboard.PuzzleElement;
 import edu.rpi.legup.ui.boardview.GridBoardView;
+import edu.rpi.legup.ui.boardview.GridRegionView;
+import org.jetbrains.annotations.NotNull;
+
 import java.awt.*;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 import javax.imageio.ImageIO;
 
 public class StarBattleView extends GridBoardView {
 
     /** Image used to render star cells. */
     static Image STAR;
-
-    /** Horizontal borders between cells (visual separators across rows). */
-    private ArrayList<StarBattleBorderView>
-            horizontalBorders; // board.size * board.size+1     left-right up-down
-
-    /** Vertical borders between cells (visual separators across columns). */
-    private ArrayList<StarBattleBorderView>
-            verticalBorders; // board.size+1 * board.size     left-right up-down
+    private final Set<GridRegionView> regionViews;
 
     static {
         try {
@@ -40,9 +38,6 @@ public class StarBattleView extends GridBoardView {
      */
     public StarBattleView(StarBattleBoard board) {
         super(new BoardController(), new StarBattleController(), board.getDimension());
-        this.horizontalBorders = new ArrayList<>();
-        this.verticalBorders = new ArrayList<>();
-
         for (PuzzleElement puzzleElement : board.getPuzzleElements()) {
             StarBattleCell cell = (StarBattleCell) puzzleElement;
             Point loc = cell.getLocation();
@@ -53,64 +48,15 @@ public class StarBattleView extends GridBoardView {
                     new Point(loc.x * elementSize.width, loc.y * elementSize.height));
             elementViews.add(elementView);
         }
-
-        // Make borders by just making a list of border objects and saving their locations as they
-        // come
-        // then just draw all of them one at a time
-
-        // initialize horizontal borders, the ones that are between two cells along the y-axis, and
-        // look like -- not |
-        for (int i = 0; i < board.getWidth(); i++) {
-            for (int j = 0; j < board.getHeight() + 1; j++) { // +1 to account for sides of board
-                StarBattleBorderView temp =
-                        new StarBattleBorderView(
-                                new StarBattleBorder(StarBattleCellType.HORIZ_BORDER));
-                temp.setSize(elementSize);
-                if (j == 0) { // set borders at the ends of the board
-                    // set on top of cell
-                    temp.setLocation(endCell(board.getCell(i, 0), 8, elementSize));
-                    horizontalBorders.add(temp);
-                } else if (j == board.getHeight()) {
-                    temp.setLocation(
-                            endCell(board.getCell(i, board.getHeight() - 1), 2, elementSize));
-                    horizontalBorders.add(temp);
-                } else if (board.getCell(i, j - 1).getGroupIndex()
-                        != board.getCell(i, j).getGroupIndex()) { // general case
-                    // adds border when two adjacent cells aren't from the same region
-                    temp.setLocation(endCell(board.getCell(i, j), 5, elementSize));
-                    horizontalBorders.add(temp);
-                }
-                // no else statement. If none of these ifs are met, then just don't add it to the
-                // list
-            }
-        }
-        // initialize vertical borders, the ones that are between two cells along the x-axis, and
-        // look like | not --
-        // largely the same code as horizontal border adder but i and j are flipped and general case
-        // checks cells adjacent
-        // along i (x) instead of j (y)
-        for (int j = 0;
-                j < board.getHeight();
-                j++) { // initialize j (y) first since we're checking the opposite axis
-            for (int i = 0; i < board.getHeight() + 1; i++) { // +1 to account for sides of board
-                StarBattleBorderView temp =
-                        new StarBattleBorderView(
-                                new StarBattleBorder(StarBattleCellType.VERT_BORDER));
-                temp.setSize(elementSize);
-                if (i == 0) { // set borders at the ends of the board
-                    temp.setLocation(endCell(board.getCell(0, j), 4, elementSize));
-                    verticalBorders.add(temp);
-                } else if (i == board.getWidth()) {
-                    temp.setLocation(
-                            endCell(board.getCell(board.getWidth() - 1, j), 6, elementSize));
-                    verticalBorders.add(temp);
-                } else if (board.getCell(i - 1, j).getGroupIndex()
-                        != board.getCell(i, j).getGroupIndex()) { // general case
-                    // adds border when two adjacent cells aren't from the same region
-                    temp.setLocation(endCell(board.getCell(i, j), 5, elementSize));
-                    verticalBorders.add(temp);
-                }
-            }
+        regionViews = new HashSet<>();
+        int count = 0;
+        for (StarBattleRegion region : board.getRegions())
+        {
+            GridRegionView regionView = new GridRegionView(region);
+            regionView.setIndex(count++);
+            regionView.setSize(elementSize);
+            regionView.setLocation(new Point(0, 0));
+            regionViews.add(regionView);
         }
     }
 
@@ -182,19 +128,10 @@ public class StarBattleView extends GridBoardView {
      */
 
     @Override
-    public void drawBoard(Graphics2D graphics2D) {
+    public void drawBoard(@NotNull Graphics2D graphics2D) {
         super.drawBoard(graphics2D);
-
-        for (StarBattleBorderView border : horizontalBorders) {
-            // draw a horizontal line
-            border.draw(graphics2D);
+        for (GridRegionView regionView : regionViews) {
+            regionView.draw(graphics2D);
         }
-
-        for (StarBattleBorderView border : verticalBorders) {
-            // draw a vertical line
-            border.draw(graphics2D);
-        }
-        // testing how to draw things off the board
-        // StarBattleCell test = new StarBattleCell(0, new Point(-10,-10), -1, 30);
     }
 }

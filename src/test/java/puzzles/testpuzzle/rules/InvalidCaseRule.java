@@ -21,7 +21,7 @@ public class InvalidCaseRule extends CaseRule {
     }
 
     @Override
-    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement) {
+    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         return null;
     }
 

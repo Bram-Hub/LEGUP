@@ -5,7 +5,7 @@ import edu.rpi.legup.model.gameboard.PuzzleElement;
 import edu.rpi.legup.model.rules.CaseRule;
 import edu.rpi.legup.model.tree.TreeTransition;
 import edu.rpi.legup.puzzle.minesweeper.*;
-import java.awt.*;
+
 import java.util.*;
 
 public class SatisfyNumberCaseRule extends CaseRule {
@@ -35,7 +35,7 @@ public class SatisfyNumberCaseRule extends CaseRule {
     }
 
     @Override
-    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement) {
+    public ArrayList<Board> getCasesFrom(Board board, PuzzleElement puzzleElement, Object... extraArgs) {
         ArrayList<Board> cases = new ArrayList<Board>();
 
         // get value of cell

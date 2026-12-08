@@ -19,15 +19,15 @@ import java.util.*;
  */
 public class AutoCaseRuleCommand extends PuzzleCommand {
 
-    private ElementView elementView;
-    private TreeViewSelection selection;
-    private CaseRule caseRule;
-    private Board board;
-    private MouseEvent mouseEvent;
+    private final ElementView elementView;
+    private final TreeViewSelection selection;
+    private final CaseRule caseRule;
+    private final Board board;
+    private final MouseEvent mouseEvent;
+    private final Object[] extraArgs;
 
-    private List<TreeTransition> caseTrans;
-
-    private List<Board> cases;
+    private final List<TreeTransition> caseTrans;
+    private final List<Board> cases;
     int numberOfCaseRules;
 
     /**
@@ -51,8 +51,9 @@ public class AutoCaseRuleCommand extends PuzzleCommand {
         this.board = board;
         this.mouseEvent = mouseEvent;
         this.caseTrans = new ArrayList<>();
+        this.extraArgs = caseRule.getExtraArgs(board, elementView.getPuzzleElement());
         this.cases =
-                caseRule.getCasesFrom(board, elementView.getPuzzleElement());
+                caseRule.getCasesFrom(board, elementView.getPuzzleElement(), this.extraArgs);
         this.numberOfCaseRules = cases.size();
     }
 
@@ -70,9 +71,7 @@ public class AutoCaseRuleCommand extends PuzzleCommand {
         TreeNode node = (TreeNode) selection.getFirstSelection().getTreeElement();
 
         if (caseTrans.isEmpty()) {
-            List<Board> cases =
-                    caseRule.getCasesFrom(board, elementView.getPuzzleElement());
-            for (Board board : cases) {
+            for (Board board : this.cases) {
                 final TreeTransition transition = (TreeTransition) tree.addTreeElement(node);
                 // board.setModifiable(false);
                 transition.setBoard(board);
@@ -94,7 +93,7 @@ public class AutoCaseRuleCommand extends PuzzleCommand {
             }
         }
 
-        final TreeElement finalTreeElement = node.getChildren().get(0).getChildNode();
+        final TreeElement finalTreeElement = node.getChildren().getFirst().getChildNode();
         puzzle.notifyBoardListeners(listener -> listener.onTreeElementChanged(finalTreeElement));
         puzzle.notifyTreeListeners(listener -> listener.onTreeSelectionChanged(newSelection));
     }
@@ -125,14 +124,11 @@ public class AutoCaseRuleCommand extends PuzzleCommand {
             return "The selected data element is not pickable with this case rule.";
         }
 
-        if (caseRule.getCasesFrom(board, elementView.getPuzzleElement()).size()
-                == 0) {
+        if (this.cases.isEmpty()) {
             return "The selection must produce at least one case";
         }
 
-        int numberOfCaseRules =
-                caseRule.getCasesFrom(board, elementView.getPuzzleElement())
-                        .size();
+        int numberOfCaseRules = this.cases.size();
         System.out.println("Number of cases:" + numberOfCaseRules);
         if (numberOfCaseRules > caseRule.MAX_CASES) {
             return "The selection can produce a max of " + caseRule.MAX_CASES + " cases";

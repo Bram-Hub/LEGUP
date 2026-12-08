@@ -6,6 +6,7 @@ import edu.rpi.legup.model.gameboard.Board;
 import edu.rpi.legup.model.gameboard.PuzzleElement;
 import edu.rpi.legup.model.observer.IBoardListener;
 import edu.rpi.legup.model.tree.TreeElement;
+import edu.rpi.legup.puzzle.rippleeffect.RippleEffectBoard;
 import edu.rpi.legup.ui.ScrollView;
 import java.awt.*;
 import java.util.ArrayList;

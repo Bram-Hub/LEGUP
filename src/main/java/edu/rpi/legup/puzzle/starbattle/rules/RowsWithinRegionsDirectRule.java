@@ -8,6 +8,8 @@ import edu.rpi.legup.model.tree.TreeTransition;
 import edu.rpi.legup.puzzle.starbattle.StarBattleBoard;
 import edu.rpi.legup.puzzle.starbattle.StarBattleCell;
 import edu.rpi.legup.puzzle.starbattle.StarBattleCellType;
+import edu.rpi.legup.puzzle.starbattle.StarBattleRegion;
+
 import java.util.*;
 
 public class RowsWithinRegionsDirectRule extends DirectRule {
@@ -56,7 +58,7 @@ public class RowsWithinRegionsDirectRule extends DirectRule {
         StarBattleBoard origBoard = (StarBattleBoard) transition.getParents().get(0).getBoard();
         StarBattleCell cell = (StarBattleCell) board.getPuzzleElement(puzzleElement);
         int dim = board.getSize();
-        int region = cell.getGroupIndex();
+        StarBattleRegion region = board.getRegion(cell);
         int row = cell.getLocation().y;
 
         if (cell.getType() != StarBattleCellType.BLACK) {
@@ -67,7 +69,7 @@ public class RowsWithinRegionsDirectRule extends DirectRule {
         generateSubsets(subsets, 0, row, dim);
 
         for (List<Integer> rowSubset : subsets) {
-            Set<Integer> regions = new HashSet<Integer>();
+            Set<StarBattleRegion> regions = new HashSet<>();
             boolean containsRegion = false;
             int rowStars = 0;
             int regionStars = 0;
@@ -75,10 +77,10 @@ public class RowsWithinRegionsDirectRule extends DirectRule {
                 rowStars += origBoard.rowStars(r);
                 for (StarBattleCell ce : origBoard.getRow(r)) {
                     if (ce.getType() == StarBattleCellType.UNKNOWN) {
-                        if (regions.add(ce.getGroupIndex())) {
-                            regionStars += origBoard.getRegion(ce.getGroupIndex()).numStars();
+                        if (regions.add(board.getRegion(ce))) {
+                            regionStars += origBoard.getRegion(ce).numStars();
                         }
-                        if (ce.getGroupIndex() == region) {
+                        if (board.getRegion(ce).equals(region)) {
                             containsRegion = true;
                         }
                     }
